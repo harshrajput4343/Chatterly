@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}Sign In — Chai HQ{% endblock %}
+
+{% block content %}
+<section class="meta-section meta-section--gray">
+  <div class="meta-container">
+    <div class="meta-form fade-up">
+      <div class="meta-form-card">
+        <h2>Welcome Back</h2>
+        <p class="meta-form__subtitle">Sign in to your account to continue.</p>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <p>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<span class="errorlist">{{ error }}</span>{% endfor %}
+          </p>
+          {% endfor %}
+          <button class="btn-meta btn-meta--primary" type="submit" style="width:100%;margin-top:4px;">Sign In</button>
+        </form>
+        <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary);">Don't have an account? <a href="{% url 'register' %}" style="color:var(--meta-blue);font-weight:600;text-decoration:none;">Create one</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

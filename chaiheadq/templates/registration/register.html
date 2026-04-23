@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}Create Account — Chai HQ{% endblock %}
+
+{% block content %}
+<section class="meta-section meta-section--gray">
+  <div class="meta-container">
+    <div class="meta-form fade-up">
+      <div class="meta-form-card">
+        <h2>Create Your Account</h2>
+        <p class="meta-form__subtitle">Join the community and start sharing.</p>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <p>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}
+            {% for error in field.errors %}<span class="errorlist">{{ error }}</span>{% endfor %}
+          </p>
+          {% endfor %}
+          <button class="btn-meta btn-meta--primary" type="submit" style="width:100%;margin-top:4px;">Create Account</button>
+        </form>
+        <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary);">Already have an account? <a href="{% url 'login' %}" style="color:var(--meta-blue);font-weight:600;text-decoration:none;">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

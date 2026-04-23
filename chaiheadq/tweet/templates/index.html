@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome — Chai HQ{% endblock %}
+
+{% block content %}
+<section class="meta-hero">
+  <div class="meta-container">
+    <h1 class="meta-hero__title fade-up">Welcome to ChaiHQ</h1>
+    <p class="meta-hero__subtitle fade-up fade-up-delay-1">A beautiful space to share your thoughts with the world.</p>
+    <div class="meta-hero__actions fade-up fade-up-delay-2">
+      <a href="{% url 'tweet_list' %}" class="btn-meta btn-meta--primary">Browse the Feed</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

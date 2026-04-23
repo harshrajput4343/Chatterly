@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit Post{% else %}New Post{% endif %} — Chai HQ{% endblock %}
+
+{% block content %}
+<section class="meta-section meta-section--gray">
+  <div class="meta-container">
+    <div class="meta-form fade-up">
+      <div class="meta-form-card">
+        <h2>{% if form.instance.pk %}Edit Your Post{% else %}Create a Post{% endif %}</h2>
+        <p class="meta-form__subtitle">{% if form.instance.pk %}Update your thoughts below.{% else %}Share something with the community.{% endif %}</p>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% for field in form %}
+          <p>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+            {% for error in field.errors %}<span class="errorlist">{{ error }}</span>{% endfor %}
+          </p>
+          {% endfor %}
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <button class="btn-meta btn-meta--primary" type="submit">{% if form.instance.pk %}Save Changes{% else %}Publish{% endif %}</button>
+            <a href="{% url 'tweet_list' %}" class="btn-meta btn-meta--secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
